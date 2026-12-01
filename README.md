@@ -1,10 +1,10 @@
-# AOC_2025
-Repository containing my solutions to the Advent Of Code event for the year 2025
+# AOC_2026
+Repository containing my solutions to the Advent Of Code event for the year 2026
 
 ## REPOSITORY Structure
 
 ```
-AOC_2025/
+AOC_2026/
 ├── .gitignore
 ├── day_01/
 │   ├── aoc.py # Python solution for the daily problems

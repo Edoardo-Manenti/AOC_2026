@@ -3,6 +3,10 @@
 year=$(date +"%Y")
 day=$(date +"%d")
 
+set -a
+source .env
+set +a
+
 case "$1" in
     part-one)
 	aoc-utils -y $year -d $day -b Template -s -i
