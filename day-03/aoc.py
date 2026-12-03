@@ -62,7 +62,7 @@ def part_two(input: str) -> int:
     return ans
 
 
-def part_two_but_beautiful_code(input: str) -> int:
+def beautiful_solution(input: str) -> int:
     trees = {x+y*1j for y, row in enumerate(input.splitlines())
              for x, c in enumerate(row) if c == '#'}
     part1 = part2 = 0
@@ -94,8 +94,6 @@ test_two = """....#..
 print(part_one(test_one))
 print(part_two(test_two))
 
-print(part_two_but_beautiful_code(input))
-
 iterations = 1
 print(f"Time for part1: {
     timeit.timeit(globals=globals(),
@@ -106,6 +104,12 @@ print(f"Time for part1: {
 print(f"Time for part2: {
     timeit.timeit(globals=globals(),
                   stmt='print(part_two(input))',
+                  number=iterations)
+    / iterations
+} sec")
+print(f"Time for beatifull_solution: {
+    timeit.timeit(globals=globals(),
+                  stmt='print(beautiful_solution(input))',
                   number=iterations)
     / iterations
 } sec")
