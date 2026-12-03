@@ -62,6 +62,20 @@ def part_two(input: str) -> int:
     return ans
 
 
+def part_two_but_beautiful_code(input: str) -> int:
+    trees = {x+y*1j for y, row in enumerate(input.splitlines())
+             for x, c in enumerate(row) if c == '#'}
+    part1 = part2 = 0
+    for a in trees:
+        for b in trees:
+            if (d := b-a).real <= 0 or d.imag < 0:
+                continue
+            if (a+(v := d*1j) in trees) and (b+v in trees):
+                part1 += d.imag == 0
+                part2 += 1
+    return part1, part2
+
+
 test_one = """#.#.#
 .....
 #.#.#
@@ -80,6 +94,7 @@ test_two = """....#..
 print(part_one(test_one))
 print(part_two(test_two))
 
+print(part_two_but_beautiful_code(input))
 
 iterations = 1
 print(f"Time for part1: {
